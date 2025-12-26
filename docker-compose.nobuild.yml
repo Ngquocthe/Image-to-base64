@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  backend:
+    image: ghcr.io/ngquocthe/image-to-base64-backend:latest
+    container_name: image-to-base64-backend
+    ports:
+      - "5000:5000"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://+:5000
+    networks:
+      - app-network
+
+  frontend:
+    image: ghcr.io/ngquocthe/image-to-base64-frontend:latest
+    container_name: image-to-base64-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
